@@ -1,141 +1,220 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+/* CSS global du site. Importé une seule fois depuis BaseHead.astro.
+ * Construit sur Tailwind v4 + tokens custom dans @theme.
+ * Les polices Lora et Inter sont chargées via <link> dans BaseHead.astro
+ * (avec preconnect), pas ici, pour de meilleures perfs et éviter
+ * l'avertissement "@import rules must precede all rules". */
 
-:root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+@import 'tailwindcss';
+
+/* Active le mode sombre via la classe `.dark` posée sur <html>.
+ * C'est le ThemeScript inline qui pose cette classe avant le rendu. */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+	/* Couleur d'accent : orange brûlé (clin d'œil Korben).
+	 * Tailwind v4 génère automatiquement les utilitaires
+	 * bg-accent-500, text-accent-600, etc. */
+	--color-accent-50: #fff7ed;
+	--color-accent-100: #ffedd5;
+	--color-accent-300: #fdba74;
+	--color-accent-400: #fb923c;
+	--color-accent-500: #f97316;
+	--color-accent-600: #ea580c;
+	--color-accent-700: #c2410c;
+	--color-accent-800: #9a3412;
+
+	/* Familles de polices : `font-display` pour les titres, `font-sans`
+	 * pour le corps (utilisé par défaut sur <body>). */
+	--font-display: 'Lora', Georgia, 'Times New Roman', serif;
+	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-body {
-	font-family: var(--font-atkinson);
-	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
-}
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
-}
-h1 {
-	font-size: 3.052em;
-}
-h2 {
-	font-size: 2.441em;
-}
-h3 {
-	font-size: 1.953em;
-}
-h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
-	font-weight: 700;
-}
-a {
-	color: var(--accent);
-}
-a:hover {
-	color: var(--accent);
-}
-p {
-	margin-bottom: 1em;
-}
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
-img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
-}
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
-}
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
-@media (max-width: 720px) {
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
 	body {
-		font-size: 18px;
+		font-family: var(--font-sans);
+		background-color: #ffffff;
+		color: rgb(24 24 27); /* zinc-900 */
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
 	}
-	main {
-		padding: 1em;
+
+	.dark body {
+		background-color: rgb(9 9 11); /* zinc-950 */
+		color: rgb(244 244 245); /* zinc-100 */
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-accent-500);
+		outline-offset: 2px;
 	}
 }
 
-.sr-only {
-	border: 0;
+/* Typographie du corps des articles Markdown. Volontairement minimaliste
+ * pour éviter une dépendance @tailwindcss/typography ; on règle juste
+ * ce qui compte pour la lisibilité. */
+.prose-article {
+	font-family: var(--font-display);
+	font-size: 1.125rem;
+	line-height: 1.75;
+	color: rgb(39 39 42); /* zinc-800 */
+}
+.dark .prose-article {
+	color: rgb(228 228 231); /* zinc-200 */
+}
+
+.prose-article p {
+	margin-bottom: 1.25em;
+}
+.prose-article h2 {
+	font-size: 1.875rem;
+	margin-top: 2em;
+	margin-bottom: 0.75em;
+}
+.prose-article h3 {
+	font-size: 1.5rem;
+	margin-top: 1.6em;
+	margin-bottom: 0.6em;
+}
+.prose-article h4 {
+	font-size: 1.25rem;
+	margin-top: 1.4em;
+	margin-bottom: 0.5em;
+}
+.prose-article a {
+	color: var(--color-accent-600);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.dark .prose-article a {
+	color: var(--color-accent-400);
+}
+.prose-article a:hover {
+	color: var(--color-accent-700);
+}
+.dark .prose-article a:hover {
+	color: var(--color-accent-300);
+}
+.prose-article blockquote {
+	border-left: 4px solid var(--color-accent-500);
+	padding-left: 1rem;
+	margin: 1.5em 0;
+	font-style: italic;
+	color: rgb(63 63 70); /* zinc-700 */
+}
+.dark .prose-article blockquote {
+	color: rgb(212 212 216); /* zinc-300 */
+}
+.prose-article ul,
+.prose-article ol {
+	margin-bottom: 1.25em;
+	padding-left: 1.5em;
+}
+.prose-article ul {
+	list-style: disc;
+}
+.prose-article ol {
+	list-style: decimal;
+}
+.prose-article li {
+	margin-bottom: 0.5em;
+}
+.prose-article code {
+	font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+	font-size: 0.9em;
+	padding: 0.15em 0.4em;
+	background-color: rgb(244 244 245); /* zinc-100 */
+	border-radius: 0.25rem;
+}
+.dark .prose-article code {
+	background-color: rgb(39 39 42); /* zinc-800 */
+}
+.prose-article pre {
+	border-radius: 0.5rem;
+	padding: 1.25rem;
+	overflow-x: auto;
+	margin: 1.5em 0;
+}
+.prose-article pre code {
+	background-color: transparent;
 	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
+}
+.prose-article img {
+	border-radius: 0.5rem;
+	margin: 1.5em 0;
+}
+.prose-article hr {
+	border: none;
+	border-top: 1px solid rgb(228 228 231); /* zinc-200 */
+	margin: 2.5em 0;
+}
+.dark .prose-article hr {
+	border-top-color: rgb(39 39 42); /* zinc-800 */
+}
+
+/* Tableaux : bordures fines partout (vertical + horizontal) pour la
+   lisibilité, en-tête sur fond teinté, lignes paires zébrées. */
+.prose-article table {
+	width: 100%;
+	margin: 1.5em 0;
+	border-collapse: collapse;
+	font-size: 0.95em;
+	border: 1px solid rgb(212 212 216); /* zinc-300 */
+}
+.dark .prose-article table {
+	border-color: rgb(63 63 70); /* zinc-700 */
+}
+.prose-article th,
+.prose-article td {
+	padding: 0.6em 0.85em;
+	border: 1px solid rgb(212 212 216); /* zinc-300 */
+	text-align: left;
+	vertical-align: top;
+}
+.dark .prose-article th,
+.dark .prose-article td {
+	border-color: rgb(63 63 70); /* zinc-700 */
+}
+.prose-article th {
+	background-color: rgb(244 244 245); /* zinc-100 */
+	font-weight: 600;
+	color: rgb(24 24 27); /* zinc-900 */
+}
+.dark .prose-article th {
+	background-color: rgb(39 39 42); /* zinc-800 */
+	color: rgb(244 244 245); /* zinc-100 */
+}
+.prose-article tbody tr:nth-child(even) {
+	background-color: rgb(250 250 250); /* zinc-50 */
+}
+.dark .prose-article tbody tr:nth-child(even) {
+	background-color: rgb(24 24 27); /* zinc-900 */
+}
+
+/* Utilitaire conservé du template pour les libellés d'accessibilité */
+.sr-only {
+	position: absolute;
 	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
-	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
+	clip: rect(0, 0, 0, 0);
 	white-space: nowrap;
+	border: 0;
 }

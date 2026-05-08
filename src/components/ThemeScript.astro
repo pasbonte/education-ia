@@ -1,0 +1,19 @@
+---
+// Script anti-flash : applique la classe `.dark` sur <html> AVANT le rendu
+// pour éviter que la page apparaisse blanche un instant quand l'utilisateur
+// préfère le mode sombre.
+// Doit être <script is:inline> sinon Astro le déplacerait après le DOM.
+---
+
+<script is:inline>
+	(function () {
+		try {
+			const stored = localStorage.getItem('theme');
+			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			const isDark = stored === 'dark' || (!stored && prefersDark);
+			document.documentElement.classList.toggle('dark', isDark);
+		} catch (_) {
+			/* localStorage indispo (mode privé strict, vieux navigateur) : on ignore */
+		}
+	})();
+</script>

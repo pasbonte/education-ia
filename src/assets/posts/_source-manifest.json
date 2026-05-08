@@ -1,0 +1,40 @@
+{
+  "_comment": "Mapping fichier local hero -> ID source dans https://nostraces.1504.fr/albums/763. Permet d'éviter de réutiliser deux fois la même image. Les 20 articles antérieurs n'ont pas d'ID connu (renommés sans tracer la source). À remplir pour chaque nouvel article.",
+  "source_album": "https://nostraces.1504.fr/albums/763",
+  "url_pattern": "https://nostraces.1504.fr/media/serve/<ID>?size=1600",
+  "entries": {
+    "architecte-applications-opale.jpg": {
+      "nostraces_id": 100079,
+      "filename_source": "DSC01277.jpg",
+      "subject": "Pochoir mural rose 'UN HOMME ÇA S'EMPÊCHE' (citation Camus)",
+      "added": "2026-05-06"
+    },
+    "ia-amplificateur-inegalites-scolaires.jpg": {
+      "nostraces_id": 100083,
+      "subject": "Fresque murale basque colorée 'Beste mundu bat posible da' (Un autre monde est possible) — personnages stylisés, drapeau palestinien, symboles féministe et arc-en-ciel",
+      "added": "2026-05-07"
+    }
+  },
+  "unknown_pre_existing": [
+    "academie-grenoble.jpg",
+    "academie-lyon.jpg",
+    "ai-act-france.jpg",
+    "barometre-ia-education.jpg",
+    "correction-copies-ia.jpg",
+    "deontologie-ia-education.jpg",
+    "etymologie-noms-ia.jpg",
+    "frankenstein-chatgpt.jpg",
+    "histoire-de-l-ia.jpg",
+    "ia-metiers-de-demain.jpg",
+    "intelligence-pas-si-artificielle.jpg",
+    "korben-ia-education.jpg",
+    "mistral-et-les-autres.jpg",
+    "panorama-academies-ia.jpg",
+    "pollution-ia-google.jpg",
+    "qu-est-ce-que-l-intelligence.jpg",
+    "rapport-epoch-ai.jpg",
+    "taylorisation-discrete-ia.jpg",
+    "triche-ia-classe.jpg",
+    "vocabulaire-ia.jpg"
+  ]
+}

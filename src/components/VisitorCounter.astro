@@ -1,0 +1,32 @@
+---
+// Compteur de visiteurs : récupère /stats.json côté client.
+// Le JSON est régénéré côté serveur toutes les 10 min par un cron qui
+// parse les logs nginx (IPs tronquées CNIL, bots filtrés).
+// Si le fetch échoue (JSON absent au premier déploiement, par exemple),
+// on n'affiche rien plutôt que de polluer le footer avec un message.
+---
+
+<div class="text-xs text-zinc-500 dark:text-zinc-500" id="visitor-counter-wrap">
+	<span id="visitor-counter"></span>
+</div>
+
+<script is:inline>
+	(function () {
+		fetch('/stats.json', { cache: 'no-store' })
+			.then(function (r) { return r.ok ? r.json() : null; })
+			.then(function (data) {
+				if (!data) return;
+				var el = document.getElementById('visitor-counter');
+				if (!el) return;
+				var fmt = new Intl.NumberFormat('fr-FR');
+				var today = fmt.format(data.today);
+				var total = fmt.format(data.total);
+				var todayLabel = data.today === 1 ? 'visite' : 'visites';
+				var totalLabel = data.total === 1 ? 'visite' : 'visites';
+				el.textContent =
+					today + ' ' + todayLabel + " aujourd'hui · " +
+					total + ' ' + totalLabel + ' au total';
+			})
+			.catch(function () { /* silencieux */ });
+	})();
+</script>

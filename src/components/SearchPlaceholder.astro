@@ -1,0 +1,29 @@
+---
+// Placeholder visuel de la barre de recherche.
+// Sera branché sur Pagefind plus tard, quand le contenu justifiera
+// une vraie recherche (>10 articles).
+// L'input est `disabled` exprès : visible mais pas utilisable.
+---
+
+<div class="relative hidden sm:block">
+	<input
+		type="search"
+		placeholder="Rechercher..."
+		disabled
+		aria-label="Recherche (bientôt disponible)"
+		class="h-9 w-40 md:w-56 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 pl-9 text-sm text-zinc-700 dark:text-zinc-300 placeholder-zinc-400 cursor-not-allowed"
+	/>
+	<svg
+		class="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<circle cx="11" cy="11" r="7"></circle>
+		<line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+	</svg>
+</div>

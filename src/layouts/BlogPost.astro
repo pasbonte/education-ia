@@ -1,83 +1,126 @@
 ---
+// Layout d'un article individuel : hero image, méta (catégorie + date + temps
+// de lecture), titre H1 large, corps en serif, partage en bas.
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import CategoryBadge from '../components/CategoryBadge.astro';
+import { readingTime } from '../lib/reading-time.js';
 
-type Props = CollectionEntry<'blog'>['data'];
+const { title, description, pubDate, updatedDate, heroImage, category, summary, body } = Astro.props;
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+// Calcul du temps de lecture sur le markdown brut (approximatif mais suffisant).
+const minutes = readingTime(body || '');
+
+const shareUrl = Astro.url.toString();
+const shareText = title;
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
+		<BaseHead title={title} description={description} image={heroImage} />
 	</head>
-
 	<body>
 		<Header />
-		<main>
+		<main class="mx-auto max-w-3xl px-4 py-10 md:py-14">
 			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
+				{
+					heroImage && (
+						<div class="overflow-hidden rounded-xl mb-8">
+							<Image
+								src={heroImage}
+								alt=""
+								width={1200}
+								height={600}
+								format="webp"
+								class="w-full h-auto object-cover"
+							/>
 						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
+					)
+				}
+
+				<!-- Méta : catégorie + date + temps de lecture -->
+				<div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-zinc-500 dark:text-zinc-400">
+					{category && <CategoryBadge slug={category} />}
+					<FormattedDate date={pubDate} />
+					<span aria-hidden="true">·</span>
+					<span>{minutes} min de lecture</span>
+					{
+						updatedDate && (
+							<>
+								<span aria-hidden="true">·</span>
+								<span class="italic">
+									Mis à jour le <FormattedDate date={updatedDate} />
+								</span>
+							</>
+						)
+					}
+				</div>
+
+				<h1
+					class="mt-4 font-display text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] text-zinc-900 dark:text-zinc-100"
+				>
+					{title}
+				</h1>
+
+				<p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
+					{description}
+				</p>
+
+				<hr class="my-8 border-zinc-200 dark:border-zinc-800" />
+
+				<!-- Résumé "En bref" : encadré italique avec les grands points (frontmatter `summary`) -->
+				{
+					summary && summary.length > 0 && (
+						<aside class="my-8 border-l-4 border-accent-500 dark:border-accent-400 bg-accent-50/40 dark:bg-accent-950/20 pl-5 pr-4 py-4 rounded-r-md">
+							<p class="font-display font-semibold text-zinc-800 dark:text-zinc-200 mb-2">
+								En bref
+							</p>
+							<ul class="space-y-1 italic text-zinc-700 dark:text-zinc-300 list-disc pl-5">
+								{summary.map((point) => (
+									<li>{point}</li>
+								))}
+							</ul>
+						</aside>
+					)
+				}
+
+				<!-- Corps de l'article : le slot reçoit le HTML rendu du Markdown -->
+				<div class="prose-article">
 					<slot />
+				</div>
+
+				<!-- Partage -->
+				<hr class="my-10 border-zinc-200 dark:border-zinc-800" />
+				<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+					<span class="font-medium">Partager :</span>
+					<a
+						href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
+						target="_blank"
+						rel="noopener"
+						class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
+					>
+						X / Twitter
+					</a>
+					<a
+						href={`https://mastodonshare.com/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`}
+						target="_blank"
+						rel="noopener"
+						class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
+					>
+						Mastodon
+					</a>
+					<a
+						href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+						target="_blank"
+						rel="noopener"
+						class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
+					>
+						LinkedIn
+					</a>
 				</div>
 			</article>
 		</main>

@@ -1,24 +1,28 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
-
-type Props = HTMLAttributes<'a'>;
+// Lien de navigation du header avec détection automatique de l'état actif.
+// On considère un lien actif si l'URL courante correspond exactement
+// ou commence par son href (pour les sous-pages, ex. /categories/ia-education).
 
 const { href, class: className, ...props } = Astro.props;
-const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const target = href.replace(/\/$/, '') || '/';
+const isActive =
+	target === '/'
+		? pathname === '/'
+		: pathname === target || pathname.startsWith(target + '/');
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
+<a
+	href={href}
+	class:list={[
+		'px-3 py-1.5 text-sm font-medium rounded-md transition-colors',
+		isActive
+			? 'text-accent-600 dark:text-accent-400'
+			: 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100',
+		className,
+	]}
+	{...props}
+>
 	<slot />
 </a>
-<style>
-	a {
-		display: inline-block;
-		text-decoration: none;
-	}
-	a.active {
-		font-weight: bolder;
-		text-decoration: underline;
-	}
-</style>

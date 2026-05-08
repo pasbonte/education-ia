@@ -1,0 +1,3 @@
+# Compteur de visites pour education-ia.1504.fr
+# Toutes les 10 minutes, en root (besoin d'accès aux logs nginx).
+*/10 * * * * root /usr/local/bin/eduia-stats.py >/dev/null 2>&1

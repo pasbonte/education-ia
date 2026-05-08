@@ -1,0 +1,19 @@
+---
+// Badge cliquable affichant le label d'une catégorie et menant à
+// la page /categories/<slug>.
+import { CATEGORY_BY_SLUG } from '../consts';
+
+const { slug, class: className } = Astro.props;
+const category = CATEGORY_BY_SLUG[slug];
+const label = category ? category.label : slug;
+---
+
+<a
+	href={`/categories/${slug}/`}
+	class:list={[
+		'inline-flex items-center rounded-full bg-accent-100 dark:bg-accent-500/15 px-2.5 py-0.5 text-xs font-medium text-accent-700 dark:text-accent-400 hover:bg-accent-200 dark:hover:bg-accent-500/25 transition-colors',
+		className,
+	]}
+>
+	{label}
+</a>

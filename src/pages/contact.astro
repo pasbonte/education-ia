@@ -1,0 +1,74 @@
+---
+// Page "Me contacter" : email affiché en clair (assumé), avec une petite
+// obfuscation côté client pour limiter le harvest des bots — l'email est
+// reconstruit au chargement par JS, et un fallback noscript reste lisible.
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={`Me contacter · ${SITE_TITLE}`}
+			description="Une remarque, une question, une proposition d'article : écrivez-moi."
+		/>
+	</head>
+	<body>
+		<Header />
+
+		<main class="mx-auto max-w-3xl px-4 py-10 md:py-14">
+			<h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight">Me contacter</h1>
+
+			<p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
+				Une remarque, une question, une proposition d'article, une coquille à signaler ?
+				Écrivez-moi.
+			</p>
+
+			<div class="prose-article mt-10">
+				<p class="text-xl">
+					<a
+						id="contact-link"
+						href="#"
+						data-u="pasbonte"
+						data-d="gmail.com"
+						class="font-semibold text-accent-600 hover:text-accent-700 dark:text-accent-400 dark:hover:text-accent-300 transition-colors"
+					>
+						<noscript>pasbonte [at] gmail [dot] com</noscript>
+					</a>
+				</p>
+
+				<p class="text-sm text-zinc-500 dark:text-zinc-500">
+					Pas de formulaire ici, juste un mail. Je réponds quand j'ai le temps.
+				</p>
+
+				<h2>Vos remarques peuvent être publiées</h2>
+
+				<p>
+					Les retours intéressants — d'enseignants, de chefs d'établissement, de
+					parents, d'élèves — peuvent être repris et publiés sur la page <a
+						href="/remarques/">Remarques</a
+					>, avec votre prénom (ou un pseudo si vous préférez). Précisez-le dans votre
+					mail si vous ne souhaitez pas être cité.
+				</p>
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<script is:inline>
+	(function () {
+		var a = document.getElementById('contact-link');
+		if (!a) return;
+		var u = a.dataset.u;
+		var d = a.dataset.d;
+		if (!u || !d) return;
+		var e = u + '@' + d;
+		a.href = 'mailto:' + e;
+		a.textContent = e;
+	})();
+</script>

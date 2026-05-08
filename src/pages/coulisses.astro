@@ -1,0 +1,146 @@
+---
+// Page "Coulisses" : explique comment le site est construit techniquement
+// et comment les articles sont rédigés avec l'aide d'un assistant IA.
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={`Coulisses · ${SITE_TITLE}`}
+			description="Comment ce blog est construit techniquement et comment les articles sont rédigés avec l'aide d'un assistant IA."
+		/>
+	</head>
+	<body>
+		<Header />
+
+		<main class="mx-auto max-w-3xl px-4 py-10 md:py-14">
+			<h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight">Coulisses</h1>
+
+			<p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
+				Un blog sur l'IA en éducation qui assume utiliser l'IA pour exister. Voici
+				comment, côté technique et côté rédaction.
+			</p>
+
+			<div class="prose-article mt-10">
+				<h2>Comment le site est construit</h2>
+
+				<p>
+					Le site est un <strong>statique</strong> généré avec
+					<a href="https://astro.build" rel="noopener">Astro</a> et habillé avec
+					<a href="https://tailwindcss.com" rel="noopener">Tailwind CSS</a>. Pas de
+					base de données, pas de framework JavaScript lourd côté navigateur, pas de
+					PHP. Tout est compilé une fois sur ma machine, puis envoyé en HTML pur sur
+					le serveur.
+				</p>
+
+				<p>
+					Côté hébergement, le site tourne sur un serveur perso sous Ubuntu, en mode
+					nginx-only — pas de runtime, pas d'interpréteur, juste des fichiers servis.
+					C'est rapide, sobre, et ça se maintient seul.
+				</p>
+
+				<p>
+					Le déploiement est déclenché par un script local qui fait un build, puis un{' '}
+					<code>rsync</code> vers le serveur. Une commande, et la nouvelle version est
+					en ligne en quelques secondes.
+				</p>
+
+				<p>
+					Pourquoi un setup aussi simple ? Parce que je voulais quelque chose que je
+					puisse comprendre et maintenir seul, sans dépendre d'un service tiers
+					payant. Et parce qu'un blog éditorial n'a, honnêtement, pas besoin de plus.
+				</p>
+
+				<h2>Comment les articles sont écrits</h2>
+
+				<p>
+					Ce blog est rédigé avec l'aide d'un <strong>assistant IA</strong>. Pas en
+					pilotage automatique : je garde la main sur la ligne éditoriale, le ton, et
+					la validation finale.
+				</p>
+
+				<p>Le déroulé d'un article ressemble à ça :</p>
+
+				<ol>
+					<li>
+						Je propose un sujet — ou je colle un texte de départ que je veux voir
+						mis en forme.
+					</li>
+					<li>
+						L'assistant rédige une première version selon la ligne du blog : ton
+						direct, format adapté (court billet ou article de fond), structure
+						claire, image d'illustration.
+					</li>
+					<li>Je relis sur la version locale du site et je demande des ajustements.</li>
+					<li>
+						Quand le texte me convient, je donne le feu vert et le déploiement
+						s'enclenche.
+					</li>
+				</ol>
+
+				<p>
+					La règle que je m'applique à moi-même est celle qui s'impose dans le
+					cadre professionnel de l'Éducation nationale : <strong
+						>l'IA assiste, elle ne se substitue pas</strong
+					>. Aucun article n'est publié sans relecture, aucune position n'est prise
+					sans que je l'aie validée. La signature reste humaine, même quand la
+					rédaction est partagée.
+				</p>
+
+				<p>
+					Pourquoi rendre tout ça public ? Parce qu'écrire un blog sur l'IA en
+					éducation sans dire que je l'écris avec une IA serait malhonnête. Et parce
+					que la transparence sur les usages fait, je crois, partie du sujet.
+				</p>
+
+				<h2>Comment les visiteurs sont comptés</h2>
+
+				<p>
+					Le compteur affiché en pied de page n'utilise ni cookie, ni traceur, ni
+					service tiers. Il s'appuie sur les <strong>logs nginx</strong> du serveur
+					qui sont parsés toutes les dix minutes par un script local. Avant tout
+					comptage, les <strong>adresses IP sont tronquées</strong> au /24 (IPv4)
+					ou au /48 (IPv6), conformément à la doctrine CNIL pour les mesures
+					d'audience exemptées de consentement. Les robots et autres aspirateurs de
+					contenu sont filtrés, et seules les pages HTML consultées sont retenues
+					— pas les images ni les feuilles de style.
+				</p>
+
+				<p>
+					Ce qui est conservé : un fichier <code>stats.json</code> avec trois
+					nombres — visites du jour, de la veille, total cumulé. Aucune donnée
+					brute, aucune trace individuelle. C'est un compteur de visiteurs, pas un
+					outil d'analytique.
+				</p>
+
+				<h2>D'où viennent les photos</h2>
+
+				<p>
+					Les images en haut de chaque article ne sont pas des photos de banque
+					libre de droits. Ce sont mes <strong>photos personnelles</strong>,
+					issues de l'album public <a href="https://nostraces.1504.fr/albums/763" rel="noopener"><em>Révoltes &amp; Expressions — Dessous les pavés, la plage…</em></a>
+					sur mon autre site
+					<a href="https://nostraces.1504.fr" rel="noopener">nostraces.1504.fr</a>,
+					où je publie depuis quelques années des affiches collées, des stickers
+					militants, des stencils, du street art et tout ce qui transforme la rue
+					en panneau d'expression.
+				</p>
+
+				<p>
+					Pour chaque article, une image est piochée <em>au hasard</em> dans cet
+					album — sans corrélation thématique forcée avec le contenu. C'est
+					volontaire : ça donne aux articles une cohérence visuelle de blog perso
+					assumé, et ça met un peu de hasard dans une matière (l'IA) où tout est
+					calculé.
+				</p>
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>

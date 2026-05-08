@@ -1,0 +1,52 @@
+---
+// Carte d'article utilisée dans la grille d'accueil et la page catégorie.
+// Affiche : image hero, badge catégorie + date, titre, extrait de description.
+import { Image } from 'astro:assets';
+import FormattedDate from './FormattedDate.astro';
+import CategoryBadge from './CategoryBadge.astro';
+
+const { post } = Astro.props;
+const { title, description, pubDate, heroImage, category } = post.data;
+const url = `/blog/${post.id}/`;
+---
+
+<article class="group flex flex-col">
+	<a
+		href={url}
+		class="block overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900 aspect-[16/9]"
+	>
+		{
+			heroImage ? (
+				<Image
+					src={heroImage}
+					alt=""
+					width={720}
+					height={405}
+					format="webp"
+					class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+				/>
+			) : (
+				<div class="h-full w-full bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-800 dark:to-zinc-900" />
+			)
+		}
+	</a>
+
+	<div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+		<CategoryBadge slug={category} />
+		<span aria-hidden="true">·</span>
+		<FormattedDate date={pubDate} />
+	</div>
+
+	<h3 class="mt-2 font-display text-xl font-semibold leading-tight">
+		<a
+			href={url}
+			class="text-zinc-900 dark:text-zinc-100 group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors"
+		>
+			{title}
+		</a>
+	</h3>
+
+	<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3">
+		{description}
+	</p>
+</article>

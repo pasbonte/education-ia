@@ -1,0 +1,76 @@
+---
+// Page "Remarques" : sélection éditoriale de retours reçus par mail.
+// Les remarques sont publiées manuellement (pas de système de commentaires
+// automatique) — le rédacteur sélectionne et copie ici les passages
+// intéressants, en accord avec leurs auteurs.
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+
+// Liste des remarques publiées. Pour en ajouter une, copier-coller un objet
+// dans le tableau ci-dessous puis rebuild + deploy. Le champ `pseudo` peut
+// être un prénom, un pseudo, ou "Anonyme" selon le souhait de l'auteur.
+const remarques = [
+	// Exemple — décommenter et remplir quand on aura une vraie remarque :
+	// {
+	// 	pseudo: 'Marc',
+	// 	date: '2026-05-10',
+	// 	contexte: "à propos de l'article sur le Cadre d'usage de l'IA",
+	// 	texte:
+	// 		'Très utile pour préparer mon prochain conseil pédagogique. Le résumé "Je peux / Je ne peux pas" mériterait d\'être affiché en salle des profs.',
+	// },
+];
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title={`Remarques · ${SITE_TITLE}`}
+			description="Sélection des retours et remarques reçus sur le blog education-ia."
+		/>
+	</head>
+	<body>
+		<Header />
+
+		<main class="mx-auto max-w-3xl px-4 py-10 md:py-14">
+			<h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight">Remarques</h1>
+
+			<p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
+				Une sélection des retours reçus par mail sur le blog. Si une remarque vous
+				parle ou en contredit une autre, <a href="/contact/" class="underline underline-offset-2 hover:text-accent-600 dark:hover:text-accent-400">envoyez la vôtre</a>
+				— je la publierai ici si elle apporte au débat.
+			</p>
+
+			<div class="prose-article mt-10">
+				{
+					remarques.length === 0 ? (
+						<p class="italic text-zinc-500 dark:text-zinc-500">
+							Pas encore de remarque publiée. À vous de m'écrire pour ouvrir le bal.
+						</p>
+					) : (
+						<div class="space-y-10">
+							{remarques.map((r) => (
+								<article class="border-l-4 border-accent-500 dark:border-accent-400 pl-5">
+									<blockquote class="text-lg leading-relaxed">
+										« {r.texte} »
+									</blockquote>
+									<footer class="mt-3 text-sm text-zinc-500 dark:text-zinc-500">
+										<strong class="text-zinc-700 dark:text-zinc-300">{r.pseudo}</strong>
+										{' · '}
+										{r.contexte}
+										{' · '}
+										<time>{r.date}</time>
+									</footer>
+								</article>
+							))}
+						</div>
+					)
+				}
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>
