@@ -11,6 +11,16 @@
 
 set -euo pipefail
 
+# Garde-fou : depuis novembre 2026, education-ia.1504.fr est servi par Statamic
+# (piloté par l'app iPhone EditeurArticlesIA). Ce projet Astro est l'ancienne
+# version : le déployer avec --delete écraserait le site en ligne.
+# Pour forcer quand même : ASTRO_DEPLOY_FORCE=1 ./deploy.sh
+if [[ "${ASTRO_DEPLOY_FORCE:-}" != "1" ]]; then
+	echo "✘ Déploiement bloqué : le site en ligne tourne sous Statamic, pas Astro." >&2
+	echo "  Forcer (dangereux) : ASTRO_DEPLOY_FORCE=1 ./deploy.sh" >&2
+	exit 1
+fi
+
 # Chemins (PROJECT_DIR = répertoire où se trouve ce script)
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DIST="$PROJECT_DIR/dist"
