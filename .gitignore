@@ -22,3 +22,17 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# --- ajouté par Claude (déc. 2026) : fichiers locaux à ne pas sauvegarder
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+build/
+node_modules/
+.claude/settings.local.json
+.env
+.env.*
+config.php
+*.bak
